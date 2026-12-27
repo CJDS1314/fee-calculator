@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手续费省多少？｜财经大圣大圣工具箱</title>
+<meta name="description" content="输入你每月大概交的手续费，算算用邀请码 DS1688 在四家交易所一年能省多少。">
+<style>
+  :root{--bg:#0b0f17;--card:#141b29;--line:#24314a;--txt:#eef2f8;--sub:#93a3bc;--gold:#f5c451;--green:#2fd08c;--blue:#4da3ff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(900px 500px at 50% -10%,#1b2a47,var(--bg));color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:24px 16px 48px}
+  .wrap{max-width:640px;margin:0 auto}
+  .brand{color:var(--gold);font-weight:700;letter-spacing:.08em;font-size:13px;text-align:center}
+  h1{font-size:32px;text-align:center;margin:10px 0 8px;line-height:1.25}
+  h1 em{color:var(--green);font-style:normal}
+  .lead{text-align:center;color:var(--sub);font-size:15px;line-height:1.6;margin-bottom:22px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+  label{font-size:14px;color:var(--sub);display:block;margin-bottom:8px}
+  .feeRow{display:flex;align-items:baseline;gap:8px}
+  .feeRow input{flex:1;background:#0b0f17;border:1px solid var(--line);border-radius:12px;color:var(--txt);font-size:30px;font-weight:800;padding:12px 14px;width:100%}
+  .feeRow span{color:var(--sub);font-size:14px;white-space:nowrap}
+  input[type=range]{width:100%;margin:16px 0 4px;accent-color:var(--green)}
+  .ticks{display:flex;justify-content:space-between;color:var(--sub);font-size:12px}
+  .alt{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);font-size:13px;color:var(--sub);line-height:1.9}
+  .alt input{background:#0b0f17;border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:6px 8px;width:110px;font-size:14px}
+  .alt button{background:none;border:1px solid var(--blue);color:var(--blue);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:12px}
+  .card.top{border-color:var(--green);box-shadow:0 0 0 1px var(--green) inset}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .name{font-size:18px;font-weight:800}
+  .tag{font-size:12px;color:#08130d;background:var(--green);border-radius:999px;padding:2px 9px;font-weight:700;margin-left:8px;vertical-align:2px}
+  .off{color:var(--green);font-weight:800;font-size:15px;white-space:nowrap}
+  .bar{height:10px;background:#0b0f17;border-radius:999px;margin:14px 0 10px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:999px;transition:width .35s}
+  .nums{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);flex-wrap:wrap;gap:6px}
+  .nums b{color:var(--txt);font-size:17px}
+  .cta{display:block;text-align:center;margin-top:14px;background:var(--gold);color:#1a1405;font-weight:800;text-decoration:none;border-radius:12px;padding:12px;font-size:15px}
+  .card:not(.top) .cta{background:#1d2942;color:var(--txt)}
+  .reality{text-align:center;font-size:15px;line-height:1.8;color:var(--sub)}
+  .reality b{color:var(--gold);font-size:19px}
+  .code{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .code .big{font-size:26px;font-weight:900;letter-spacing:.12em;color:var(--gold)}
+  .copy{background:var(--green);border:none;color:#08130d;font-weight:800;border-radius:10px;padding:10px 16px;cursor:pointer;font-size:14px}
+  .note{color:var(--sub);font-size:12.5px;line-height:1.8;margin-top:18px}
+  footer{text-align:center;color:var(--sub);font-size:13px;margin-top:26px;line-height:2}
+  footer a{color:var(--blue);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">财经大圣 · 大圣工具箱</div>
+  <h1>你的手续费，<br>一年能省 <em id="headline">720 USDT</em>？</h1>
+  <p class="lead">手续费是交易里最确定的成本。填一下你每月大概交多少，下面立刻算出四家交易所分别能帮你省多少。</p>
+
+  <div class="panel">
+    <label for="fee">我每月大概交的手续费</label>
+    <div class="feeRow"><input id="fee" type="number" min="0" step="10" value="100"><span>USDT / 月</span></div>
+    <input id="slider" type="range" min="10" max="2000" step="10" value="100">
+    <div class="ticks"><span>10</span><span>500</span><span>1000</span><span>2000+</span></div>
+    <div class="alt">
+      不知道自己交多少？按交易量估算：每月交易量
+      <input id="vol" type="number" min="0" step="1000" value="200000"> USDT × 费率
+      <input id="rate" type="number" min="0" step="0.01" value="0.05" style="width:70px"> %
+      <button id="est">估算</button>
+      <div>费率只是估算假设，请按你实际的现货/合约费率改。合约带杠杆时，交易量按名义价值算。</div>
+    </div>
+  </div>
+
+  <div id="cards"></div>
+
+  <div class="panel reality" id="reality"></div>
+
+  <div class="panel">
+    <label style="text-align:center">四家通用邀请码（注册时填，事后补不了）</label>
+    <div class="code"><span class="big">DS1688</span><button class="copy" id="copyCode">复制邀请码</button><button class="copy" id="copyPost" style="background:#1d2942;color:var(--txt)">复制分享文案</button></div>
+  </div>
+
+  <p class="note">说明：百分比为通过邀请码 DS1688 注册后用户可省下的手续费比例（Bitget 60%、Bybit 33%、币安 20%、海妖 Kraken 20%），实际折扣、适用市场（现货/合约）与到账方式以各交易所官网注册页显示为准，可能随平台政策调整。本页只算手续费节省，不构成投资建议，也不承诺任何交易收益。海妖自营考核有难度门槛，报名前请看清规则。</p>
+
+  <footer>
+    <a href="https://cjds1314.github.io/reality-value-converter/">现实价值转换器</a> · 关注 X @cjds1314<br>
+    Crypto × 美股 × AI｜拆资金流向，不喊单
+  </footer>
+</div>
+
+<script>
+const EX = [
+  {name:"Bitget", off:0.60, url:"https://partner.bitget.expert/bg/DS1688", note:"省得最多"},
+  {name:"Bybit", off:0.33, url:"https://partner.bybit.com/b/DS1688"},
+  {name:"币安 Binance", off:0.20, url:"https://www.binance.com/zh-CN/join?ref=DS1688"},
+  {name:"海妖 Kraken", off:0.20, url:"https://proinvite.kraken.com/rrru/ds1688"},
+];
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString("zh-CN");
+
+function render(){
+  const fee = Math.max(0, parseFloat($("fee").value) || 0);
+  $("headline").textContent = fmt(fee * 0.60 * 12) + " USDT";
+  $("cards").innerHTML = EX.map((e,i)=>{
+    const m = fee * e.off, y = m * 12;
+    return `<div class="card${i===0?" top":""}">
+      <div class="row"><div class="name">${e.name}${e.note?`<span class="tag">${e.note}</span>`:""}</div><div class="off">手续费省 ${Math.round(e.off*100)}%</div></div>
+      <div class="bar"><i style="width:${e.off/0.6*100}%"></i></div>
+      <div class="nums"><span>每月省 <b>${fmt(m)} USDT</b></span><span>一年省 <b>${fmt(y)} USDT</b></span><span>实交 ${fmt(fee-m)} USDT/月</span></div>
+      <a class="cta" href="${e.url}" target="_blank" rel="noopener">用 DS1688 注册 ${e.name} →</a>
+    </div>`;
+  }).join("");
+  const y = fee * 0.60 * 12; // 以省得最多的 Bitget 换算现实感
+  $("reality").innerHTML = fee > 0
+    ? `按省得最多的算，一年省下的 <b>${fmt(y)} USDT</b>，约等于 <b>${fmt(y/3)} 杯奶茶</b>，或者 <b>${fmt(y/15)} 顿像样的饭</b>。<br>这笔钱不用靠行情，注册时填对邀请码就有。`
+    : "填上你每月的手续费，看看一年能省出多少杯奶茶。";
+}
+$("fee").addEventListener("input", ()=>{ $("slider").value = Math.min(2000, parseFloat($("fee").value)||0); render(); });
+$("slider").addEventListener("input", ()=>{ $("fee").value = $("slider").value; render(); });
+$("est").addEventListener("click", ()=>{
+  const vol = parseFloat($("vol").value)||0, rate = (parseFloat($("rate").value)||0)/100;
+  $("fee").value = Math.round(vol * rate);
+  $("slider").value = Math.min(2000, parseFloat($("fee").value)||0);
+  render();
+});
+async function copyText(t, btn){
+  try{ await navigator.clipboard.writeText(t); const o=btn.textContent; btn.textContent="已复制 ✓"; setTimeout(()=>btn.textContent=o,1600); }
+  catch(e){ prompt("复制这段：", t); }
+}
+$("copyCode").addEventListener("click", e=>copyText("DS1688", e.target));
+$("copyPost").addEventListener("click", e=>{
+  const fee = Math.max(0, parseFloat($("fee").value)||0);
+  copyText(`我算了一下：每月交 ${fmt(fee)} USDT 手续费，用邀请码 DS1688 注册 Bitget 能省 60%，一年就是 ${fmt(fee*0.6*12)} USDT。手续费是交易里最确定的成本，能省的别硬扛。计算器在简介里，自己算算你的。`, e.target);
+});
+render();
+</script>
+</body>
+</html>
